@@ -1,0 +1,4 @@
+# Both ship their binary as a platform package, so their install scripts aren't needed.
+allowBuilds:
+  esbuild: false
+  workerd: false

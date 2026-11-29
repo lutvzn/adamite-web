@@ -1,0 +1,147 @@
+---
+import '../styles/fonts.css';
+import '../styles/landing.css';
+import Command from '../components/Command.astro';
+import Crystal from '../components/Crystal.astro';
+import Sessions from '../components/Sessions.astro';
+import wordmark from '../assets/adamite-wordmark-dark.svg?url';
+
+const repo = 'https://github.com/lutvzn/adamite';
+const description =
+  'A bootable Linux image built on Anatase, with Plasma, four Wayland sessions and Homebrew behind a proxy.';
+
+const sources = [
+  { name: 'Hyprland', what: 'Built from pinned upstream sources', from: 'adamite-pkgs', key: 'A7CC 0893 … EA7D 3A64' },
+  { name: 'ffmpeg', what: 'With H.264 and H.265 encoding', from: 'adamite-pkgs', key: 'A7CC 0893 … EA7D 3A64' },
+  { name: 'Homebrew', what: 'With brew-proxy', from: 'secureblue COPR', key: 'FEE4 CA50 … E091 26A6' },
+  { name: 'Brave Origin', what: 'Always uses KWallet', from: 'Brave', key: 'DBF1 A116 … 2003 8257' },
+  { name: 'NetBird', what: 'WireGuard mesh VPN', from: 'NetBird', key: 'AA9C 09AA … D267 A61F' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Adamite</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Adamite" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {Astro.site && <link rel="canonical" href={new URL('/', Astro.site)} />}
+    <meta name="theme-color" content="#0b3b37" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* The docs' theme picker stores its choice under this key, so follow it here too. */}
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try { stored = localStorage.getItem('starlight-theme'); } catch {}
+        const light = stored ? stored === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="hero">
+      <header class="wrap top">
+        <a href="/"><img src={wordmark} alt="Adamite" width="143" height="40" /></a>
+        <nav aria-label="Main">
+          <a href="/docs/">Docs</a>
+          <a href={repo}>GitHub</a>
+        </nav>
+      </header>
+      <div class="wrap pitch">
+        <div>
+          <h1>Anatase, recut.</h1>
+          <p class="lead">
+            Adamite is a bootable Linux image built on Anatase. It keeps Plasma, adds four Wayland
+            sessions, and puts Homebrew where your own processes can't change it.
+          </p>
+          <Command code="sudo bootc switch ghcr.io/lutvzn/adamite" label="switch to Adamite" />
+          <p class="after">Run it on an Anatase system, then restart. <a href="/docs/start/install/">Read the steps first</a></p>
+        </div>
+        <Crystal />
+      </div>
+    </div>
+
+    <main id="main">
+      <section>
+        <div class="wrap">
+          <h2>Pick a session when you log in</h2>
+          <p class="intro">
+            Plasma stays the default. Hyprland, niri, Sway and labwc sit next to it, all running the
+            Noctalia shell with the same colours, gaps and borders.
+          </p>
+          <Sessions />
+          <p class="more"><a href="/docs/desktop/shortcuts/">All keyboard shortcuts</a></p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Every outside package has a pinned key</h2>
+          <p class="intro">
+            Most packages come from Anatase or Fedora. These don't, so the build checks each one
+            against a key kept in the repo. Their repositories are dropped once the image is built.
+          </p>
+          <table class="sources">
+            <thead><tr><th scope="col">Package</th><th scope="col">What it is</th><th scope="col">From</th><th scope="col">Key fingerprint</th></tr></thead>
+            <tbody>
+              {sources.map((s) => (
+                <tr><th scope="row">{s.name}</th><td>{s.what}</td><td>{s.from}</td><td><code>{s.key}</code></td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="more"><a href="/docs/reference/package-sources/">Full fingerprints and how to check them</a></p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>A thin layer, on purpose</h2>
+          <p class="intro">
+            The kernel, drivers, Gamemode and updater stay Anatase's. Anything that checks for
+            Anatase, including Steam, still finds it.
+          </p>
+          <ol class="layers">
+            <li><strong>Adamite</strong><span>Four sessions, Noctalia, turquoise themes, foot, Brave Origin, NetBird, Homebrew, full ffmpeg</span></li>
+            <li><strong>Anatase</strong><span>Plasma, kernel, Nvidia drivers, Gamemode, Handheld Daemon, updater</span></li>
+            <li><strong>Fedora</strong><span>The packages underneath</span></li>
+          </ol>
+          <p class="more"><a href="/docs/start/differences/">What changes and what doesn't</a></p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Leave the same way you came</h2>
+          <p class="intro">The system is one image, so going back takes one command and a restart.</p>
+          <div class="ways">
+            <div>
+              <h3>Undo the last change</h3>
+              <p>Returns to the version you were running before.</p>
+              <Command code="sudo bootc rollback" label="roll back" />
+            </div>
+            <div>
+              <h3>Return to stock Anatase</h3>
+              <p>Follows Anatase's own image again, without reinstalling.</p>
+              <Command code="sudo bootc switch i.anatase.org/anatase:stable" label="return to Anatase" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Adamite is built on <a href="https://anatase.org">Anatase</a> and is not an official Anatase image.</p>
+        <nav aria-label="Footer">
+          <a href="/docs/">Docs</a>
+          <a href="/docs/build/customize/">Build your own</a>
+          <a href={`${repo}/issues`}>Report a problem</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+/* Adamite's palette (files/noctalia/palettes/Adamite.json) mapped onto Starlight. */
+:root {
+  --sl-font: 'Cantarell';
+  --sl-font-mono: 'JetBrains Mono Variable';
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #dde4e2;
+  --sl-color-gray-2: #bec9c6;
+  --sl-color-gray-3: #899390;
+  --sl-color-gray-4: #4f5b58;
+  --sl-color-gray-5: #2b3533;
+  --sl-color-gray-6: #1a2120;
+  --sl-color-black: #121716;
+  --sl-color-accent-low: #0b3b37;
+  --sl-color-accent: #0c6e66;
+  --sl-color-accent-high: #40e0d0;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #0f1716;
+  --sl-color-gray-1: #161d1c;
+  --sl-color-gray-2: #2c3634;
+  --sl-color-gray-3: #51605d;
+  --sl-color-gray-4: #8a9693;
+  --sl-color-gray-5: #c3d0cc;
+  --sl-color-gray-6: #e0eae7;
+  --sl-color-gray-7: #f4fbf9;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #cdeeea;
+  --sl-color-accent: #0c6e66;
+  --sl-color-accent-high: #0b3b37;
+}
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 4px;
+  background: var(--sl-color-gray-6);
+  font-family: var(--__sl-font-mono);
+  font-size: 0.85em;
+  white-space: nowrap;
+}

@@ -1,0 +1,169 @@
+---
+// A drawing of how each session arranges three windows. It uses the values from
+// Adamite's default configs: 10 px gaps, 2 px borders, 12 px corners (none in Sway).
+const sessions = [
+  { id: 'hyprland', name: 'Hyprland', kind: 'Dynamic tiling',
+    text: 'Each new window splits the space of another. Drag with Super held down to move one.',
+    keys: [['Super+Q', 'Terminal'], ['Super+R', 'Launcher'], ['Super+C', 'Close window']] },
+  { id: 'niri', name: 'niri', kind: 'Scrollable tiling',
+    text: 'Windows sit in columns on a strip that runs past the edge of the screen. Opening one never resizes the rest.',
+    keys: [['Super+T', 'Terminal'], ['Super+D', 'Launcher'], ['Super+O', 'Overview']] },
+  { id: 'sway', name: 'Sway', kind: 'Manual tiling',
+    text: 'You choose each split. Compatible with i3 configs, with square corners and no shadows.',
+    keys: [['Super+Enter', 'Terminal'], ['Super+D', 'Launcher'], ['Super+Shift+Q', 'Close window']] },
+  { id: 'labwc', name: 'labwc', kind: 'Stacking',
+    text: 'Floating windows with title bars. Windows snap to halves and quarters of the screen.',
+    keys: [['Super+Enter', 'Terminal'], ['Super', 'Launcher'], ['Alt+F4', 'Close window']] },
+  { id: 'plasma', name: 'Plasma', kind: 'Default session',
+    text: "KDE's full desktop, with Adamite's dark and light themes. Noctalia stays out of it.",
+    keys: [] },
+];
+---
+<div class="sessions">
+  <fieldset>
+    <legend class="sr">Choose a session to preview</legend>
+    {sessions.map((s, i) => (
+      <label>
+        <input type="radio" name="session" id={`s-${s.id}`} value={s.id} checked={i === 0} />
+        <span class="name">{s.name}</span>
+        <span class="kind">{s.kind}</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <div class="stage">
+    <div class="screen" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><b></b></div>
+      <div class="area">
+        <div class="win term"><div class="title">foot</div><pre>{`$ `}<em>fastfetch</em>{`
+OS        Adamite
+Shell     bash
+Terminal  foot`}</pre></div>
+        <div class="win files"><div class="title">Dolphin</div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="win web"><div class="title">Brave Origin</div><div class="lines"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="details">
+      {sessions.map((s) => (
+        <div class={`detail d-${s.id}`}>
+          <p>{s.text}</p>
+          {s.keys.length > 0 && (
+            <dl>{s.keys.map(([key, action]) => <div><dt><kbd>{key}</kbd></dt><dd>{action}</dd></div>)}</dl>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .sessions { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.25rem; min-width: 0; }
+  label {
+    display: grid;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  label:hover { background: var(--raised); }
+  label:has(:checked) { border-color: var(--accent); background: var(--raised); }
+  label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 2px; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  .name { font-weight: 700; font-size: 1.15rem; }
+  .kind { color: var(--muted); font-size: 0.92rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .stage { display: grid; gap: 1.25rem; min-width: 0; }
+  .screen {
+    container-type: inline-size;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(155deg, #0c6e66, #0b3b37 45%, #071f1d);
+    display: flex;
+    flex-direction: column;
+  }
+  .bar { height: 26px; flex: none; background: #121716; display: flex; gap: 6px; align-items: center; padding: 0 12px; order: 0; }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: #4f5b58; }
+  .bar i:first-child { width: 22px; border-radius: 4px; background: #40e0d0; }
+  .bar b { margin-left: auto; width: 54px; height: 6px; border-radius: 3px; background: #4f5b58; }
+  .area { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .win {
+    --x: 0%; --y: 0%; --w: 50%; --h: 100%;
+    position: absolute;
+    left: calc(var(--x) + 5px); top: calc(var(--y) + 5px);
+    width: calc(var(--w) - 10px); height: calc(var(--h) - 10px);
+    border: 2px solid #4f5b58;
+    border-radius: 12px;
+    background: #121716;
+    color: #dde4e2;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+    transition: left 0.45s, top 0.45s, width 0.45s, height 0.45s, border-radius 0.3s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .term { border-color: #40e0d0; }
+  .title { display: none; padding: 3px 10px; background: #1e2524; font-size: 0.72rem; text-align: center; }
+  pre { margin: 0; padding: 0.9em 1em; font: clamp(0.62rem, 2.1cqi, 0.85rem) / 1.65 var(--mono); }
+  em { font-style: normal; color: #40e0d0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
+  .grid i { aspect-ratio: 4 / 3; border-radius: 4px; background: #26c2b3; opacity: 0.75; max-height: 46px; width: 100%; }
+  .grid i:nth-child(3n) { background: #0c6e66; opacity: 1; }
+  .lines { display: grid; gap: 10px; padding: 16px; }
+  .lines i { height: 8px; border-radius: 4px; background: #3f4947; }
+  .lines i:first-child { width: 55%; height: 14px; background: #8ef1e6; }
+  .lines i:last-child { width: 70%; }
+
+  /* Hyprland: dwindle */
+  .sessions:has(#s-hyprland:checked) .files { --x: 50%; --h: 50%; }
+  .sessions:has(#s-hyprland:checked) .web { --x: 50%; --y: 50%; --h: 50%; }
+  /* niri: columns, the last one past the edge */
+  .sessions:has(#s-niri:checked) .term { --w: 40%; }
+  .sessions:has(#s-niri:checked) .files { --x: 40%; --w: 40%; }
+  .sessions:has(#s-niri:checked) .web { --x: 80%; --w: 40%; }
+  /* Sway: three equal splits */
+  .sessions:has(#s-sway:checked) .win { --w: 33.333%; border-radius: 0; box-shadow: none; }
+  .sessions:has(#s-sway:checked) .files { --x: 33.333%; }
+  .sessions:has(#s-sway:checked) .web { --x: 66.666%; }
+  /* labwc and Plasma: floating */
+  .sessions:has(#s-labwc:checked, #s-plasma:checked) .title { display: block; }
+  .sessions:has(#s-labwc:checked, #s-plasma:checked) .term { z-index: 3; }
+  .sessions:has(#s-labwc:checked) .term { --x: 7%; --y: 34%; --w: 50%; --h: 56%; }
+  .sessions:has(#s-labwc:checked) .files { --x: 16%; --y: 6%; --w: 44%; --h: 54%; }
+  .sessions:has(#s-labwc:checked) .web { --x: 48%; --y: 14%; --w: 46%; --h: 66%; }
+  .sessions:has(#s-plasma:checked) .term { --x: 44%; --y: 38%; --w: 50%; --h: 54%; }
+  .sessions:has(#s-plasma:checked) .files { --x: 6%; --y: 20%; --w: 42%; --h: 60%; }
+  .sessions:has(#s-plasma:checked) .web { --x: 30%; --y: 5%; --w: 48%; --h: 60%; }
+  .sessions:has(#s-plasma:checked) .win { border-width: 1px; border-color: #4f5b58; border-radius: 6px; }
+  .sessions:has(#s-plasma:checked) .bar { order: 1; }
+
+  .detail { display: none; grid-template-columns: 1fr auto; gap: 1rem 2rem; }
+  .detail p { margin: 0; max-width: 38ch; }
+  .sessions:has(#s-hyprland:checked) .d-hyprland,
+  .sessions:has(#s-niri:checked) .d-niri,
+  .sessions:has(#s-sway:checked) .d-sway,
+  .sessions:has(#s-labwc:checked) .d-labwc,
+  .sessions:has(#s-plasma:checked) .d-plasma { display: grid; }
+  dl { margin: 0; display: grid; gap: 0.4rem; }
+  dl div { display: grid; grid-template-columns: 9.5rem auto; gap: 0.75rem; align-items: baseline; }
+  dt { text-align: right; }
+  dd { margin: 0; color: var(--muted); }
+  /* Keep the page from jumping when the text changes length. */
+  .details { min-height: 7rem; }
+
+  @media (max-width: 60rem) {
+    .sessions { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    fieldset { display: flex; flex-wrap: wrap; }
+    label { padding: 0.45rem 0.9rem; }
+    .kind { display: none; }
+  }
+  @media (max-width: 40rem) {
+    .detail { grid-template-columns: minmax(0, 1fr); }
+    .details { min-height: 12.5rem; }
+    dt { text-align: left; }
+    .screen { aspect-ratio: 5 / 4; }
+  }
+  @media (prefers-reduced-motion: reduce) { .win { transition: none; } }
+</style>

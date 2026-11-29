@@ -1,0 +1,5 @@
+/* Self-hosted, so the site makes no third-party requests. Cantarell matches the wordmark. */
+@import '@fontsource/cantarell/latin-400.css';
+@import '@fontsource/cantarell/latin-400-italic.css';
+@import '@fontsource/cantarell/latin-700.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';

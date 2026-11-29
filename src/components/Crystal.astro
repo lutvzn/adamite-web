@@ -1,0 +1,68 @@
+---
+// The Adamite logo as a solid. The markup is the logo itself; the script turns it
+// once on load and while scrolling, and every turn ends back on the logo.
+---
+<svg class="crystal" viewBox="40 10 176 236" role="img" aria-label="The Adamite crystal, a faceted bipyramid">
+  <polygon points="128,16 46,128 150,128" fill="#8EF1E6"></polygon>
+  <polygon points="128,16 150,128 210,128" fill="#26C2B3"></polygon>
+  <polygon points="46,128 128,240 150,128" fill="#40E0D0"></polygon>
+  <polygon points="150,128 128,240 210,128" fill="#0C6E66"></polygon>
+</svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.crystal');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (svg && !still.matches) {
+    const CX = 128, CY = 128, H = 112, R = 84;
+    const REST = Math.asin(22 / R); // puts the front edge where the logo has it
+    const QUARTER = Math.PI / 2;
+    // Brightness of the logo's four faces at rest, darkest first.
+    const ramp: [number, number[]][] = [
+      [-0.39, [12, 110, 102]],
+      [0.07, [38, 194, 179]],
+      [0.57, [64, 224, 208]],
+      [1.03, [142, 241, 230]],
+    ];
+    const shade = (b: number) => {
+      const i = Math.max(1, ramp.findIndex(([stop]) => stop >= b));
+      const hi = b >= 1.03 ? ramp[3] : ramp[i];
+      const lo = b >= 1.03 ? ramp[2] : ramp[i - 1];
+      const t = Math.min(1, Math.max(0, (b - lo[0]) / (hi[0] - lo[0])));
+      return `rgb(${lo[1].map((c, k) => Math.round(c + (hi[1][k] - c) * t)).join(' ')})`;
+    };
+    const draw = (turn: number) => {
+      const out: string[] = [];
+      for (let k = 0; k < 4; k++) {
+        const a = REST + turn + k * QUARTER;
+        const mid = a + QUARTER / 2;
+        if (Math.cos(mid) <= 0.001) continue; // facing away
+        const x1 = (CX + R * Math.sin(a)).toFixed(2);
+        const x2 = (CX + R * Math.sin(a + QUARTER)).toFixed(2);
+        const side = 0.887 * (-0.6 * Math.sin(mid) + 0.7 * Math.cos(mid));
+        out.push(`<polygon points="${CX},${CY - H} ${x1},${CY} ${x2},${CY}" fill="${shade(side + 0.23)}"/>`);
+        out.push(`<polygon points="${CX},${CY + H} ${x1},${CY} ${x2},${CY}" fill="${shade(side - 0.23)}"/>`);
+      }
+      svg.innerHTML = out.join('');
+    };
+
+    const DURATION = 1600;
+    const start = performance.now();
+    const scrollTurn = () => scrollY / 520;
+    let intro = true;
+    const spin = (now: number) => {
+      const t = Math.min(1, (now - start) / DURATION);
+      draw((1 - Math.pow(1 - t, 4) - 1) * Math.PI + scrollTurn());
+      if (t < 1) requestAnimationFrame(spin);
+      else intro = false;
+    };
+    requestAnimationFrame(spin);
+
+    let queued = false;
+    addEventListener('scroll', () => {
+      if (intro || queued || scrollY > innerHeight * 1.2) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; draw(scrollTurn()); });
+    }, { passive: true });
+  }
+</script>
