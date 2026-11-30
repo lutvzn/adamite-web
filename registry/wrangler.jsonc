@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "adamite-registry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  // Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "i.adamite.org", "custom_domain": true }]
+}
