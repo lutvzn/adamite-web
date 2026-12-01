@@ -37,10 +37,10 @@ gpg --show-keys --with-fingerprint keys/*.gpg
 
 ## The image itself
 
-The image is built on GitHub Actions and published to `ghcr.io/lutvzn/adamite`. It carries the commit it was built from in the `org.opencontainers.image.revision` label:
+The image is built on GitHub Actions and published to `ghcr.io/lutvzn/adamite`, which is also served as `i.adamite.org/adamite`. It carries the commit it was built from in the `org.opencontainers.image.revision` label:
 
 ```bash
-skopeo inspect --no-tags docker://ghcr.io/lutvzn/adamite \
+skopeo inspect --no-tags docker://i.adamite.org/adamite \
   | jq -r '.Labels["org.opencontainers.image.revision"]'
 ```
 

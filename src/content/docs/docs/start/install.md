@@ -8,7 +8,7 @@ You can switch an Anatase system to Adamite without reinstalling. If you don't h
 ## Switch
 
 ```bash
-sudo bootc switch ghcr.io/lutvzn/adamite
+sudo bootc switch i.adamite.org/adamite
 ```
 
 Then restart. Run the command in a terminal on the host, not inside a Space.
