@@ -3,20 +3,10 @@ import '../styles/fonts.css';
 import '../styles/landing.css';
 import Command from '../components/Command.astro';
 import Crystal from '../components/Crystal.astro';
-import Sessions from '../components/Sessions.astro';
 import wordmark from '../assets/adamite-wordmark-dark.svg?url';
 
 const repo = 'https://github.com/lutvzn/adamite';
-const description =
-  'A bootable Linux image built on Anatase, with Plasma, four Wayland sessions and Homebrew behind a proxy.';
-
-const sources = [
-  { name: 'Hyprland', what: 'Built from pinned upstream sources', from: 'adamite-pkgs', key: 'A7CC 0893 … EA7D 3A64' },
-  { name: 'ffmpeg', what: 'With H.264 and H.265 encoding', from: 'adamite-pkgs', key: 'A7CC 0893 … EA7D 3A64' },
-  { name: 'Homebrew', what: 'With brew-proxy', from: 'secureblue COPR', key: 'FEE4 CA50 … E091 26A6' },
-  { name: 'Brave Origin', what: 'Always uses KWallet', from: 'Brave', key: 'DBF1 A116 … 2003 8257' },
-  { name: 'NetBird', what: 'WireGuard mesh VPN', from: 'NetBird', key: 'AA9C 09AA … D267 A61F' },
-];
+const description = 'A bootable Fedora image based on Anatase, with Plasma, Hyprland, niri, Sway and labwc.';
 ---
 <!doctype html>
 <html lang="en">
@@ -53,13 +43,10 @@ const sources = [
       </header>
       <div class="wrap pitch">
         <div>
-          <h1>Anatase, recut.</h1>
-          <p class="lead">
-            Adamite is a bootable Linux image built on Anatase. It keeps Plasma, adds four Wayland
-            sessions, and puts Homebrew where your own processes can't change it.
-          </p>
+          <h1>Anatase with a few extras</h1>
+          <p class="lead">Adamite is a bootable Fedora image based on Anatase. Plasma is still the default.</p>
           <Command code="sudo bootc switch i.adamite.org/adamite" label="switch to Adamite" />
-          <p class="after">Run it on an Anatase system, then restart. <a href="/docs/start/install/">Read the steps first</a></p>
+          <p class="after">Run on your Anatase host, then restart. <a href="/docs/start/install/">Switching guide</a></p>
         </div>
         <Crystal />
       </div>
@@ -68,64 +55,30 @@ const sources = [
     <main id="main">
       <section>
         <div class="wrap">
-          <h2>Pick a session when you log in</h2>
-          <p class="intro">
-            Plasma stays the default. Hyprland, niri, Sway and labwc sit next to it, all running the
-            Noctalia shell with the same colours, gaps and borders.
-          </p>
-          <Sessions />
-          <p class="more"><a href="/docs/desktop/shortcuts/">All keyboard shortcuts</a></p>
+          <h2>What Adamite adds</h2>
+          <ul class="features">
+            <li>
+              <a href="/docs/desktop/sessions/">Hyprland, niri, Sway and labwc</a> with the Noctalia shell.
+              Choose a session at login. See the <a href="/docs/desktop/shortcuts/">keyboard shortcuts</a>.
+            </li>
+            <li><a href="/docs/software/homebrew/">Homebrew through brew-proxy</a>, which runs brew commands under a dedicated user.</li>
+            <li><a href="/docs/software/apps/">foot, Brave Origin and ffmpeg</a> with H.264 and H.265 encoding, plus <a href="/docs/software/netbird/">NetBird</a>.</li>
+          </ul>
+          <p>The kernel, drivers, Gamemode and updater still come from Anatase. See <a href="/docs/start/differences/">all differences</a> and <a href="/docs/reference/package-sources/">package sources and signing keys</a>.</p>
         </div>
       </section>
 
       <section>
         <div class="wrap">
-          <h2>Every outside package has a pinned key</h2>
-          <p class="intro">
-            Most packages come from Anatase or Fedora. These don't, so the build checks each one
-            against a key kept in the repo. Their repositories are dropped once the image is built.
-          </p>
-          <table class="sources">
-            <thead><tr><th scope="col">Package</th><th scope="col">What it is</th><th scope="col">From</th><th scope="col">Key fingerprint</th></tr></thead>
-            <tbody>
-              {sources.map((s) => (
-                <tr><th scope="row">{s.name}</th><td>{s.what}</td><td>{s.from}</td><td><code>{s.key}</code></td></tr>
-              ))}
-            </tbody>
-          </table>
-          <p class="more"><a href="/docs/reference/package-sources/">Full fingerprints and how to check them</a></p>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <h2>A thin layer, on purpose</h2>
-          <p class="intro">
-            The kernel, drivers, Gamemode and updater stay Anatase's. Anything that checks for
-            Anatase, including Steam, still finds it.
-          </p>
-          <ol class="layers">
-            <li><strong>Adamite</strong><span>Four sessions, Noctalia, turquoise themes, foot, Brave Origin, NetBird, Homebrew, full ffmpeg</span></li>
-            <li><strong>Anatase</strong><span>Plasma, kernel, Nvidia drivers, Gamemode, Handheld Daemon, updater</span></li>
-            <li><strong>Fedora</strong><span>The packages underneath</span></li>
-          </ol>
-          <p class="more"><a href="/docs/start/differences/">What changes and what doesn't</a></p>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <h2>Leave the same way you came</h2>
-          <p class="intro">The system is one image, so going back takes one command and a restart.</p>
+          <h2>Roll back or switch back</h2>
+          <p>Run the command for the change you want, then restart.</p>
           <div class="ways">
             <div>
-              <h3>Undo the last change</h3>
-              <p>Returns to the version you were running before.</p>
+              <h3>Boot the previous deployment</h3>
               <Command code="sudo bootc rollback" label="roll back" />
             </div>
             <div>
-              <h3>Return to stock Anatase</h3>
-              <p>Follows Anatase's own image again, without reinstalling.</p>
+              <h3>Switch back to Anatase</h3>
               <Command code="sudo bootc switch i.anatase.org/anatase:stable" label="return to Anatase" />
             </div>
           </div>
@@ -135,9 +88,8 @@ const sources = [
 
     <footer>
       <div class="wrap">
-        <p>Adamite is built on <a href="https://anatase.org">Anatase</a> and is not an official Anatase image.</p>
+        <p>Adamite is an unofficial <a href="https://anatase.org">Anatase</a> image.</p>
         <nav aria-label="Footer">
-          <a href="/docs/">Docs</a>
           <a href="/docs/build/customize/">Build your own</a>
           <a href={`${repo}/issues`}>Report a problem</a>
         </nav>

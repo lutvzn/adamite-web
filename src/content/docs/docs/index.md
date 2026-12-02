@@ -1,26 +1,21 @@
 ---
-title: What is Adamite?
+title: Overview
 description: Adamite is a bootable Linux image built on Anatase.
 ---
 
-Adamite is a custom Linux image built on [Anatase](https://anatase.org), which is based on Fedora. It is a bootable container image: the whole operating system is delivered as one image, updated as one image, and can be rolled back as one image.
+Adamite is a bootable Fedora image based on [Anatase](https://anatase.org). You update or roll back the operating system as a whole with `bootc`.
 
-It starts from `i.anatase.org/anatase:stable` and adds:
+Adamite keeps Plasma as the default and adds:
 
-- [Four Wayland sessions](/docs/desktop/sessions/) next to Plasma: Hyprland, niri, Sway and labwc, all running the [Noctalia](https://noctalia.dev) shell.
-- [Homebrew behind brew-proxy](/docs/software/homebrew/), so your own processes can't change brew's binaries.
-- [Extra apps](/docs/software/apps/): foot, Brave Origin, NetBird, and an `ffmpeg` that encodes H.264 and H.265.
-- [Its own look](/docs/desktop/appearance/): turquoise Plasma themes, dark and light, shared with the other sessions.
+- [Hyprland, niri, Sway and labwc](/docs/desktop/sessions/) with the [Noctalia](https://noctalia.dev) shell.
+- [Homebrew through brew-proxy](/docs/software/homebrew/), which runs brew commands under a dedicated user.
+- [foot, Brave Origin and ffmpeg](/docs/software/apps/) with H.264 and H.265 encoding, plus [NetBird](/docs/software/netbird/).
+- [Light and dark Plasma themes](/docs/desktop/appearance/), with the same palette in Noctalia.
 
-Plasma stays the default session. To see what is changed and what is left alone, read [Differences from Anatase](/docs/start/differences/).
+SELinux remains enforcing and the firewall stays on. The build checks third-party RPMs against [pinned signing keys](/docs/reference/package-sources/).
 
-## What the project aims for
+## Install or build
 
-1. **Security.** SELinux stays enforcing, the firewall stays on, and signature checks stay on. Every package from outside Fedora is checked against a [pinned key](/docs/reference/package-sources/).
-2. **Performance.** Few layers, no unneeded background services, and no packages that repeat what Anatase already ships.
-3. **Simplicity.** One readable `Containerfile`, with a comment explaining each step.
-
-## Where to go next
-
-- On Anatase already? [Switch to Adamite](/docs/start/install/).
-- Want your own version? [Customize the image](/docs/build/customize/).
+- [Switch an existing Anatase system to Adamite](/docs/start/install/).
+- [Build a custom image](/docs/build/customize/).
+- [Compare Adamite with Anatase](/docs/start/differences/).
